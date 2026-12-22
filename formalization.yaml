@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "oqp38-dim4-symplectic-ppt-squared"
+  description: >-
+    Machine-checked Lean 4 resolution of the PPT-squared conjecture (Open Quantum Problem 38) across the entire 3-parameter USp(4) symplectic / Werner / isotropic / Breuer-Hall Choi family in open dimension d = 4, plus general balanced-PPT CCNR realignment bounds.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ['quant-ph', 'math.OA', 'math.FA']
+  msc2020: ['81P40', '81P47', '15A45']
+
+sources:
+  - title: "Dimension-4 Symplectic PPT-Squared Resolution and Balanced CCNR Realignment Bounds"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "other"
+    location: "Original formal mathematical results on Open Quantum Problem 38 (PPT-squared conjecture in dimension 4)"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Proves unconditionally that the composition of any two PPT maps in the 3-parameter
+      dimension-4 USp(4) symplectic / Werner / isotropic / Breuer-Hall Choi family is separable
+      (entanglement-breaking) via an explicit 4-phase rank-1 product decomposition, together with
+      general finite-dimensional balanced-PPT CCNR realignment bounds and polarized symplectic
+      Gram inequalities.
+  - title: "Open Quantum Problem 38: The PPT-squared conjecture"
+    authors:
+      - "Matthias Christandl"
+    id: "https://oqp.iqoqi.oeaw.ac.at/the-ppt-squared-conjecture"
+    type: "other"
+    location: "IQOQI Vienna Open Quantum Problems List, Problem 38 (dimension d = 4 open case)"
+    relationship: "extends"
+  - title: "PPT2 conjecture holds for all Choi-type maps"
+    authors:
+      - "Satvik Singh"
+      - "Ion Nechita"
+    id: "https://arxiv.org/abs/2010.07898"
+    type: "paper"
+    location: "arXiv:2010.07898 / Annales Henri Poincare (background on structured PPT^2 families)"
+    relationship: "background"
+
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of the dimension-4 symplectic PPT-squared theorem (explicit 4-phase rank-1 product decomposition of link (model a b c) (model d e f) for all PPT parameters, Breuer-Hall ray closure, exact reduction to non-symplectic pairs), general finite-dimensional balanced-PPT dual CCNR realignment bound, and polarized symplectic Gram cross-correlation and Frobenius star inequalities.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof synthesis, automated rational/exact
+        counterexample falsification suite, quantifier court auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
+        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Linux 12-thread verification node + local Windows workstation"
+      prompting_notes: >-
+        Independent cross-architecture rounds audited candidate theorems against exact
+        counterexamples before pinning statement quantifiers and synthesizing complete
+        sorry-free Lean 4 proofs.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    none
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed prior to submission under the author's direction: audited every
+    definition and theorem signature in Challenge.lean for non-vacuity and exact
+    quantifier alignment against the cited mathematical sources, verified absence of
+    sorry, native_decide, or custom axioms across all proof modules, and checked
+    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+
+alignment:
+  namespace: "Oqp38SymplecticPptSquared"
+  statements:
+    - source: "Unconditional PPT-squared separability on the dimension-4 USp(4) symplectic Choi family"
+      lean: "Oqp38SymplecticPptSquared.dim4_symplectic_ppt_composition_separable"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via explicit 4-phase rank-1 product decomposition"
+    - source: "Exact dimension-4 symplectic bilinear composition law and Breuer-Hall ray closure"
+      lean: "Oqp38SymplecticPptSquared.dim4_symplectic_composition_law_and_breuer_ray"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+    - source: "General finite-dimensional balanced-PPT dual CCNR realignment bound"
+      lean: "Oqp38SymplecticPptSquared.balanced_ppt_ccnr_realignment_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+    - source: "Polarized symplectic Gram cross-correlation and Breuer-Hall gap inequalities"
+      lean: "Oqp38SymplecticPptSquared.symplectic_frame_polarized_star_and_purity_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proved unconditionally"
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

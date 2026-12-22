@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Oqp38SymplecticPptSquared.dim4_symplectic_ppt_composition_separable",
+    "Oqp38SymplecticPptSquared.dim4_symplectic_composition_law_and_breuer_ray",
+    "Oqp38SymplecticPptSquared.balanced_ppt_ccnr_realignment_bound",
+    "Oqp38SymplecticPptSquared.symplectic_frame_polarized_star_and_purity_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
