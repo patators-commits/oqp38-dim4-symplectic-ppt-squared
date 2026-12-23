@@ -1,9 +1,9 @@
-# Dimension-4 Symplectic PPT-Squared Resolution and Balanced CCNR Bounds (Open Quantum Problem 38)
+# Dimension-4 Symplectic PPT-Squared Separability and Breuer–Hall Ray Closure (Open Quantum Problem 38)
 
 [![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Machine-checked `Lean 4.37.1` formalization advancing **Open Quantum Problem 38** (Christandl's **PPT-squared conjecture**, open in dimension $d = 4$). Proves unconditionally that the composition `link (model a b c) (model d e f)` of **any two PPT maps** in the 3-parameter $U\mathrm{Sp}(4)$ symplectic / Werner / isotropic / Breuer–Hall Choi family in dimension $d = 4$ is separable (entanglement-breaking) via an explicit 4-phase rank-1 product decomposition, establishes general finite-dimensional dual CCNR / realignment impenetrability for balanced PPT compositions, and proves polarized symplectic Gram and Breuer–Hall gap inequalities.
+Machine-checked `Lean 4.37.1` formalization (first presentation of this constructive decomposition, recorded as `original-proof` in `formalization.yaml`) advancing **Open Quantum Problem 38** (Christandl's **PPT-squared conjecture**, open in general for dimension $d = 4$). Proves unconditionally that the Choi link composition `link (model a b c) (model d e f)` of **any two PPT Choi operators** in the 3-parameter $U\mathrm{Sp}(4)$-covariant symplectic / Werner / isotropic / Breuer–Hall family on $\mathbb{C}^4 \otimes \mathbb{C}^4$ belongs to the separable rank-1 product cone `Sep` (characterizing entanglement-breaking superoperators upon trace-preservation normalization), together with the exact bilinear Choi link-composition law and unconditional separability of `link (breuer t) (breuer s)` across all $s, t \in [0, 1]$ along the Breuer–Hall ray `breuer t = model 1 t t`.
 
 - **Author:** Aleksei Voskresenskii ([ORCID `0009-0001-8385-9704`](https://orcid.org/0009-0001-8385-9704))
 - **Toolchain:** `leanprover/lean4:v4.37.1` + `mathlib4` `v4.37.1`
@@ -13,24 +13,21 @@ Machine-checked `Lean 4.37.1` formalization advancing **Open Quantum Problem 38*
 
 ---
 
-## Advertised Theorems (`Challenge.lean` / `Solution.lean`)
+## Scope and Advertised Theorems (`Challenge.lean` / `Solution.lean`)
 
-- `dim4_symplectic_ppt_composition_separable` — unconditional `PPT^2` separability (`Sep (link A B)`) across the entire 3-parameter `d = 4` symplectic Choi family.
-- `dim4_symplectic_composition_law_and_breuer_ray` — exact bilinear composition law and Breuer–Hall bound-entangled ray closure (`s, t ∈ [0, 1]`).
-- `balanced_ppt_ccnr_realignment_bound` — general finite-dimensional dual CCNR / realignment bound for balanced `PPT` compositions.
-- `symplectic_frame_polarized_star_and_purity_bound` — polarized symplectic Gram inequality, Breuer–Hall gap nonnegativity, and Frobenius star bound.
+1. **`dim4_symplectic_ppt_composition_separable`** — Proves unconditionally for all real parameters `a, b, c, d, e, f : ℝ` (and equivalently for all `A, B : Ch` satisfying `InSymplecticFamily`) that `PPT A → PPT B → Sep (link A B)`, via an explicit 4-phase rank-1 tensor-product decomposition. *(Choi operators in `Ch := Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℂ` are unnormalized $4 \times 4$ bipartite operators under the Choi–Jamiołkowski link product `link A B i j k l = ∑_{r, s} A i j r s * B r s k l`, specializing to quantum channels when trace-preserving; the full-algebra $d = 4$ `PPT^2` conjecture outside the 3-parameter symplectic family remains open.)*
+2. **`dim4_symplectic_composition_law_and_breuer_ray`** — Proves the exact bilinear multiplication formula
+   $$\operatorname{link}(\mathrm{model}(a, b, c), \mathrm{model}(d, e, f)) = \mathrm{model}\bigl(4ad + a(e+f) + d(b+c),\; be + cf,\; bf + ce\bigr)$$
+   for all `a, b, c, d, e, f : ℝ`, and proves `Sep (link (breuer t) (breuer s))` across the entire parameter square `s, t ∈ [0, 1]` of `breuer t = model 1 t t` (which includes the `PPT` bound-entangled Breuer–Hall parameter point $t = 1/3$).
 
 ---
 
-## Repository Structure
+## References
 
-- `Challenge.lean` — standalone human-auditable statement surface importing only `Mathlib`.
-- `Solution.lean` — exports all proved theorems matching `Challenge.lean` and `comparator.json`.
-- `Oqp38SymplecticPptSquared/Defs.lean` — shared transparent definitions matching `Challenge.lean` definitionally.
-- `Oqp38SymplecticPptSquared/Core.lean` — complete machine-checked proof development (`0 sorry`, `0 native_decide`).
-- `Oqp38SymplecticPptSquared.lean` — top-level bridge connecting `Oqp38SymplecticPptSquared/Core.lean` to the `Challenge.lean` surface.
-- `comparator.json` — `lake comparator` verification contract.
-- `formalization.yaml` — Palomar `v0.4` formalization metadata.
+- M. Christandl, *"Open Quantum Problem 38: The PPT-squared conjecture"*, IQOQI Vienna Open Quantum Problems List.
+- H.-P. Breuer, *"Optimal Entanglement Criterion for Mixed Quantum States"*, Phys. Rev. Lett. **97**, 080501 (2006).
+- W. Hall, *"A new class of positive maps on matrices"*, Phys. Rev. A **74**, 052320 (2006).
+- S. Singh and I. Nechita, *"PPT² conjecture holds for all Choi-type maps"*, Ann. Henri Poincaré **23**, 3311–3329 (2022), `arXiv:2010.07898`.
 
 ---
 
